@@ -1,0 +1,19 @@
+/* All rules are scoped to the new Smart Subtitles feature. */
+.rx-subtitle-video-wrap{position:relative;width:100%;background:#000;border-radius:8px;overflow:hidden}
+.rx-subtitle-video-wrap>video{display:block;width:100%;max-height:68dvh;object-fit:contain;background:#000}
+.rx-subtitle-stage{position:absolute;left:3%;right:3%;bottom:8%;display:none;flex-direction:column;align-items:center;gap:7px;pointer-events:none;z-index:4;text-align:center}
+.rx-subtitle-stage.is-visible{display:flex}
+.rx-subtitle-stage[data-position="middle"]{top:42%;bottom:auto;transform:translateY(-50%)}
+.rx-subtitle-stage[data-position="top"]{top:8%;bottom:auto}
+.rx-subtitle-stage>div{max-width:96%;padding:5px 11px;border-radius:5px;background:rgba(0,0,0,var(--rx-sub-bg,.82));color:#fff;font-size:var(--rx-sub-font,1rem);font-weight:650;line-height:1.35;text-shadow:0 1px 2px #000;white-space:pre-wrap;overflow-wrap:anywhere}
+.rx-subtitle-stage>div.is-hidden{display:none}
+.rx-subtitle-stage .rx-subtitle-translated{color:#f2e6ff}
+.royalx-subtitle-panel{margin:10px 0 4px;padding:12px;border:1px solid rgba(205,173,120,.3);border-radius:11px;background:#171216;color:#f8eeee;display:grid;gap:10px;font-size:12px}
+.rx-subtitle-head,.rx-subtitle-toggles,.rx-subtitle-selects,.rx-subtitle-actions{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.rx-subtitle-head b{color:var(--gold2,#e6c477);font-size:13px}.rx-subtitle-status{color:#b9a9a1;font-size:11px}
+.rx-subtitle-toggles label{display:flex;align-items:center;gap:7px;font-weight:700}.rx-subtitle-toggles input{accent-color:var(--gold,#d8b66b);width:16px;height:16px}
+.rx-subtitle-selects{display:grid;grid-template-columns:1fr 1fr;gap:9px}.rx-subtitle-selects label,.rx-subtitle-setting-grid label{display:grid;gap:5px;color:#d8c9c3}.rx-subtitle-selects .field,.rx-subtitle-setting-grid .field{width:100%;min-width:0;background:#241a1e;color:#fff;border-color:#634c46;padding:8px}
+.rx-subtitle-actions{justify-content:flex-start}.rx-subtitle-actions button,.rx-subtitle-file{font:inherit}.rx-subtitle-file{display:inline-flex;align-items:center;border:1px solid #806b4a;border-radius:7px;padding:8px 10px;background:#2a211b;color:#f4d99c;font-weight:700;cursor:pointer}
+.rx-subtitle-settings summary{color:#e5d3aa;cursor:pointer;font-weight:700}.rx-subtitle-setting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:10px}.rx-subtitle-setting-grid input{width:100%;accent-color:var(--gold,#d8b66b)}.rx-subtitle-setting-grid small{color:#bba99e}
+.rx-subtitle-note{margin:0;color:#bbaea8;font-size:11px;line-height:1.45}
+@media(max-width:520px){.rx-subtitle-selects,.rx-subtitle-setting-grid{grid-template-columns:1fr}.royalx-subtitle-panel{padding:10px}.rx-subtitle-stage{bottom:7%}.rx-subtitle-stage>div{font-size:var(--rx-sub-font,.92rem);padding:4px 8px}}

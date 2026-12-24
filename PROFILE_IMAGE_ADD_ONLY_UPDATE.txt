@@ -1,0 +1,30 @@
+ROYALX PROFILE IMAGE ADD-ONLY UPDATE — v1.6.3
+
+Changes in this package:
+- Renamed the existing profile image upload action to “Choose Image”.
+- Renamed the existing clipboard action to “Paste Image”.
+- Kept the existing clipboard image read and paste-event fallback behavior.
+- Profile image blobs continue to be stored in the existing IndexedDB database
+  “nexvault_profile_images_v1”, keyed by profile ID.
+- Profile records continue to store the imageKey in the existing app data store.
+- On startup, existing migration/restore logic reloads saved image blobs and
+  reattaches them to their profile cards, so images persist across refresh/reopen
+  when the browser's site storage is retained.
+- Updated only the app script cache version and service-worker cache name so
+  the browser can load this additive script update.
+
+Clipboard notes:
+- “Paste Image” attempts navigator.clipboard.read() during the button click.
+- Clipboard access requires a supported browser, secure context, and permission.
+- The existing window paste-event fallback remains available when clipboard
+  content is pasted while the app is focused and a profile is selected.
+- If the browser blocks clipboard access, use “Choose Image”.
+
+Preservation:
+- This is a separate ZIP based on the original Final Handoff archive.
+- The original ZIP was not modified.
+- No existing app feature, image asset, profile record, app data store, page,
+  layout, CSS design, folder, or module was intentionally removed or replaced.
+- No user browser data is included in this ZIP; IndexedDB/localStorage data lives
+  on the user's device and must be backed up separately using the app's backup
+  facilities where available.

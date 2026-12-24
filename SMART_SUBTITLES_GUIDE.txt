@@ -1,0 +1,41 @@
+ROYALX v1.4.0 — SMART SUBTITLES
+================================
+
+WHAT WAS ADDED
+- Separate Original Captions and Translated Subtitles switches in both ROYALX video-player dialogs.
+- Independent source-caption and translation language selectors: English, Hindi, Marathi, Russian, Arabic, Spanish, German, Italian, Japanese, Chinese (Simplified), and French.
+- Both switches can be enabled together; each subtitle is shown on its own line. Either can be used alone, or both can be disabled.
+- Reads browser-exposed embedded HTML5 text tracks and imports external .SRT / .VTT files.
+- Imported tracks, microphone-generated caption cues, translation cache, and subtitle preferences are stored in a new separate IndexedDB/localStorage namespace. Existing ROYALX profile, media, image, ranking, and settings stores are not migrated, cleared, or rewritten by this feature.
+- Translation is performed in small sequential requests and one cue ahead where possible, then cached locally to reduce repeat waits and network calls.
+- Translation uses the MyMemory Translation API. The anonymous public quota is limited (currently documented as 5,000 characters/day). Translation requires internet access and availability of the external service. Translation text segments are sent to that service; video files are not sent.
+- A confirmation is shown before the first translation request in a session.
+- Live caption generation is an optional microphone-based fallback using the browser SpeechRecognition API. It listens to sound picked up by the phone microphone; it is not direct extraction of the video's audio stream. Use the phone speaker, not headphones. Recognition availability and accuracy depend on the browser, language, network, microphone permissions, and room conditions. The browser's speech provider may process microphone audio online.
+- Subtitle appearance controls: size, background opacity, position, and timing offset.
+- Export current imported/generated captions as .SRT; find-subtitle button opens a web search for the video title and selected caption language.
+- Audio-track selector is enabled only when the browser exposes an audioTracks API for that video.
+
+IMPORTANT COMPATIBILITY LIMITS
+- Local videos and direct MP4/WebM/other browser-playable video streams can use the ROYALX subtitle panel.
+- YouTube/Vimeo and ordinary website pages played inside a cross-origin iframe cannot be inspected by ROYALX due to browser same-origin and provider restrictions. The subtitle panel reports this and disables controls for that source. This is not bypassed.
+- An embedded caption track is available only if the browser exposes it through HTMLMediaElement.textTracks. Otherwise import an SRT/VTT file.
+- Automatic language identification is not guaranteed; choose the spoken/caption source language in the source selector.
+- The selected translation language list is the requested UI list; a translation provider can still reject an individual language pair or be temporarily unavailable.
+- New translation requests need internet. Previously cached translations and imported subtitle files remain stored locally and can be reused offline.
+- The feature does not include a bundled offline speech-recognition or machine-translation model.
+
+HOW TO USE
+1. Open a local video or a supported direct online video in ROYALX.
+2. In Smart Subtitles, choose the source caption language.
+3. Import an .SRT/.VTT file, or use an embedded track if one is exposed by the browser.
+4. Turn on Original Captions, Translated Subtitles, or both.
+5. Choose the target language. Accept the translation notice the first time you request translation.
+6. Adjust appearance/timing if needed. Export captions as .SRT when available.
+7. If no subtitle file exists, try Generate from speaker while the video is playing and the phone speaker is audible. This is a microphone fallback and may not work reliably in every environment.
+
+PRIVACY AND DATA
+- No video file is uploaded by the subtitle feature.
+- When translation is enabled, subtitle text is sent to MyMemory for translation.
+- When microphone captioning is started, microphone audio is handled by the browser SpeechRecognition implementation and may be processed online by its provider.
+- Subtitle records are kept in IndexedDB database "royalx_subtitles_v1". Preferences use localStorage key "royalx_subtitle_prefs_v1".
+- Do not clear browser/site data if you want to keep local ROYALX data or subtitle history.

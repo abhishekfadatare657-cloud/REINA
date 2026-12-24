@@ -1,0 +1,41 @@
+ROYALX — QUEEN MAKER FINAL HANDOFF BUILD
+Version: 1.6.2
+
+This package contains the current ROYALX project with the Queen Maker 3D viewer
+and local GLB asset library added.
+
+Included:
+- Queen Maker added as a new Games Arcade game.
+- 3D GLB viewer with orbit, zoom, pan, reset, auto-rotate, fullscreen and screenshot.
+- Animation selection for clips embedded in a loaded GLB.
+- Local GLB upload categories with plus buttons for the categories shown in the app.
+- Local IndexedDB asset storage, asset inspection and removal.
+- Existing ROYALX pages and modules retained in the project.
+
+Important limitations:
+- Uploaded clothing, footwear, hairstyles and accessories can be stored and inspected
+  as separate GLB assets. They are NOT yet automatically fitted or attached to a
+  selected character. A complete rigging, scale and attachment-point wardrobe system
+  is not implemented.
+- The default remote base model depends on its external host and may be blocked by
+  browser cross-origin restrictions. A local GLB can be loaded through the model picker.
+- Browser/WebGL runtime testing was not available in this packaging step. JavaScript
+  syntax and ZIP integrity checks were run, but this is not a claim of full device testing.
+- No bundled model collection is included. You can add your own GLB files in the app.
+- User-added GLB assets are stored in browser IndexedDB on that device; they are not
+  automatically included in this ZIP or synced to other devices.
+
+Original project protection:
+- This is a separate packaged copy. The original uploaded archive was not overwritten.
+- Queen Maker uses its own IndexedDB database: royalx_queen_maker_v1.
+- Existing app data stores are not migrated or cleared by this package.
+
+Use:
+1. Extract the ZIP.
+2. Serve the folder from a local web server or deploy it to a static web host.
+3. Open index.html through that server (ES modules and service workers generally do not
+   work reliably from a file:// URL).
+4. Open Games Arcade → Queen Maker and add your GLB files.
+
+This is the latest packaged handoff of the work completed so far. It is not a fully
+finished character-clothing attachment system.

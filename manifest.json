@@ -1,0 +1,11 @@
+{
+  "name": "REINA \u2014 The Queen",
+  "short_name": "REINA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080706",
+  "theme_color": "#b77a2e",
+  "description": "A private personal media and creative space."
+}

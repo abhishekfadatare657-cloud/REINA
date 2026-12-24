@@ -1,0 +1,8 @@
+COMIEX build notes
+- Removed the standalone sim-controls panel (Choose 3D Model / Scene Controls / Particle Physics) from the page markup. Queen Maker files and controls were not intentionally modified.
+- COMIEX page is full-width and its Champagne Gold Elite CSS remains scoped to #page-porn-comics.
+- Corrected COMIEX JavaScript root selectors to match the actual page ID.
+- Added 30 fresh-install fictional character profile seeds (16/7/7), two-column cards, clickable portrait navigation to a full profile page, and profile comic summary/gallery.
+- Existing COMIEX IndexedDB records are preserved; fresh-install defaults do not overwrite an existing state.
+- Static validation: JavaScript syntax check and ZIP integrity check.
+- Not tested in a live Android/Samsung Internet runtime.

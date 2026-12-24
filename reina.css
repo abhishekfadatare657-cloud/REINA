@@ -1,0 +1,37 @@
+
+:root{--reina-bg:#080706;--reina-panel:#17110b;--reina-gold:#d8aa4e;--reina-gold2:#f4d58a;--reina-line:#60451f}
+body{background:var(--reina-bg)!important;color:#f4ead5!important}
+.app-shell{background:var(--reina-bg)!important}
+.topbar,.sidebar,.panel,.stat-card,.feature-card,.profile-card,.modal-card,.pc-panel{background:#15100b!important;border-color:#5a411f!important}
+.brand b,.section-heading h2,.page-heading h1,.custom-head h2{color:#edc66f!important}
+.nav-item.active,.btn-gold{background:linear-gradient(135deg,#f4d58a,#a66b20)!important;color:#1b1006!important}
+.nav-item:hover,.feature-card:hover{border-color:#d8aa4e!important}
+.reina-hero{position:relative!important;display:flex!important;align-items:end!important;min-height:420px!important;padding:0!important;overflow:hidden!important;background:#000!important;border:1px solid #6f4d21!important}
+.reina-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.reina-hero-overlay{position:relative;z-index:1;width:100%;padding:24px;background:linear-gradient(0deg,rgba(0,0,0,.92),rgba(0,0,0,.02) 85%)}
+.reina-hero-overlay h1{color:#f3cc72!important;font-size:clamp(1.5rem,4vw,2.5rem);margin:8px 0}
+.reina-hero-overlay p{color:#f5ead8}
+#page-queen-maker,#page-business-tycoon,#page-graphics-studio,#aiSoundStudio,#page-royalqueen,.nav-item[data-page="queen-maker"],.nav-item[data-page="business-tycoon"],.nav-item[data-page="graphics-studio"],.nav-item[data-page="royalqueen"]{display:none!important}
+#lockScreen{position:fixed!important;inset:0!important;z-index:99999!important;background:#090704!important}
+#lockScreen>.lock-top,#lockScreen>.battery-wrap,#lockScreen>#batteryMessage,#lockScreen>#pinPanel,#lockScreen>.lock-foot{display:none!important}
+#reinaLockUI{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at center,#2b1c0d 0,#100b06 58%,#050403 100%);color:#f4dfb5}
+.reina-lock-card{width:min(100%,440px);text-align:center;border:1px solid #765426;border-radius:24px;padding:20px 16px;background:linear-gradient(145deg,#21170e,#0d0906);box-shadow:0 20px 70px #000, inset 0 0 25px #6e481b22}
+.reina-lock-kicker{letter-spacing:.22em;color:#d8aa4e;font-size:11px;font-weight:700}
+.reina-lock-title{font-family:Georgia,serif;color:#f0cf88;font-size:24px;margin:8px 0 4px}
+.reina-lock-sub{font-size:12px;color:#bba47e;margin:0 0 12px}
+.reina-dial{width:min(78vw,310px);aspect-ratio:1;margin:12px auto;position:relative;touch-action:none;user-select:none}
+.reina-dial-ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#c9b895 0 40%,#6f5331 41% 43%,#c58a3c 44% 61%,#4b2b12 62% 65%,#b77a2e 66% 100%);border:5px solid #e4bd70;box-shadow:0 0 0 5px #382310,0 12px 30px #000;transition:transform .09s linear}
+.reina-dial-ring:before{content:"";position:absolute;inset:13%;border-radius:50%;border:2px solid #6f512d;box-shadow:inset 0 0 18px #422a12}
+.reina-dial-number{position:absolute;left:50%;top:50%;font-weight:800;color:#301b0b;font-size:clamp(17px,5vw,22px);width:30px;height:30px;display:grid;place-items:center;transform:translate(-50%,-50%)}
+.reina-dial-arrow{position:absolute;z-index:3;left:50%;top:-4px;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:22px solid #ffe1a0;filter:drop-shadow(0 2px 3px #000)}
+.reina-dial-hub{position:absolute;inset:33%;border-radius:50%;border:3px solid #f1d59d;background:radial-gradient(circle at 35% 30%,#f4e5c6,#a68c62 55%,#49331b);box-shadow:inset 0 3px 12px #fff8,0 5px 12px #000;display:grid;place-items:center;color:#553719;font-size:10px;font-weight:800;letter-spacing:.08em}
+.reina-digits{display:flex;justify-content:center;gap:8px;margin:10px 0 14px}
+.reina-digit{width:34px;height:42px;border:1px solid #735126;border-radius:8px;background:#090704;display:grid;place-items:center;color:#f4d58a;font-size:20px;font-weight:700}
+.reina-lock-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.reina-lock-actions button{border:1px solid #9a7138;background:#332313;color:#f4d58a;border-radius:10px;padding:11px 16px;font-weight:700}
+.reina-lock-actions button.primary{background:linear-gradient(135deg,#f1d38b,#a86e28);color:#1b1007}
+#reinaLockMessage{min-height:20px;color:#d7b979;font-size:12px;margin:10px 0 0}
+.reina-lock-settings{margin-bottom:16px;padding:20px;border:1px solid #765426!important}
+@media(max-width:600px){.reina-hero{min-height:350px!important}.reina-hero-overlay{padding:16px}.reina-lock-card{padding:18px 12px}.reina-dial{width:min(78vw,290px)}}
+
+.nav-item[data-page="queen-maker"],.nav-item[data-page="graphics-studio"],.nav-item[data-page="royalqueen"]{display:none!important}

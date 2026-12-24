@@ -1,0 +1,34 @@
+ROYALX — QUEEN MAKER PHASE 1 PROTOTYPE
+
+WHAT WAS ADDED
+- A third Games Arcade card: Queen Maker.
+- A new, separate Queen Maker page and module.
+- Three.js viewer with orbit/drag rotation, zoom, pan, reset, auto-rotate, fullscreen and screenshot controls.
+- Animation selector for animation clips included in the loaded GLB.
+- Local GLB/GLTF picker as a fallback if remote hosting blocks CORS.
+- Separate IndexedDB database: royalx_queen_maker_v1.
+- Local session settings save.
+- Source/license record for the evaluation model.
+
+EXISTING APP PROTECTION
+- Original source project copied into a new working folder before edits.
+- Existing app.js, styles.css, Business Tycoon, Queen's Guess and Simulation Studio code are unchanged.
+- Existing localStorage keys and IndexedDB database names are unchanged.
+- No existing user data is read, migrated, rewritten or deleted by Queen Maker.
+
+MODEL LIMITATION
+The primary model page identifies an adult neutral A-pose base mesh with a 163-bone skeleton and skin weights under CC0, but the binary could not be downloaded in this build environment. The app tries the source-hosted file and offers local file selection if browser cross-origin rules block it. Morph targets and garment compatibility are not yet verified. A second MIT-licensed clothed model is recorded as an animation/performance reference.
+
+TESTING
+Static syntax checks are performed on the new JavaScript module. Browser/WebGL runtime and remote model fetch require a browser session and must be confirmed after deployment.
+
+PHASE 1.1 — LOCAL GLB ASSET LIBRARY
+- Added a plus-button upload slot for Female Characters, Outfits & Clothing, Footwear, Hairstyles, Accessories, Makeup & Face Details, Poses & Animations, and Studio & Backgrounds.
+- Each category accepts one or multiple .glb files directly from the device file picker.
+- GLB binary data is stored in IndexedDB database royalx_queen_maker_v1, schema version 2, object store assets. Existing Queen Maker stores and all other ROYALX databases remain intact.
+- Asset cards show filename, file size and recorded licence. Each card has Inspect and Remove controls.
+- Optional creator/source and licence fields are captured with each uploaded asset. Users must verify rights before publishing or redistributing.
+- Saved character assets are automatically loaded into the 3D viewer on opening Queen Maker. Inspect loads any saved GLB in the same viewer.
+- Current limitation: Inspect is a standalone GLB inspection preview. It does not yet attach outfit, footwear, hair or accessory meshes to a selected character. That requires rig/scale/attachment compatibility work in a later stage.
+- Category library upload accepts .glb only. The older one-off fallback picker still supports .glb and .gltf; .gltf files with external resources require the companion files to remain available.
+- No project ZIP was generated for this change. Final complete ZIP is deferred until all project work is finished.
