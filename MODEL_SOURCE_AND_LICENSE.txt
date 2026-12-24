@@ -1,0 +1,18 @@
+QUEEN MAKER — PHASE 1 MODEL SOURCE RECORD
+
+PRIMARY EVALUATION BASE: Female base mesh - 3D Person, Rigged A-pose
+Source page: https://www.innerscene.com/tools/library/3d-parts/female-base-mesh-3d-person-rigged-a-pose-dba97ed5
+Download endpoint: https://www.innerscene.com/api/library/female-base-mesh-3d-person-rigged-a-pose-dba97ed5/download
+License: CC0 1.0 (public domain dedication), as stated on the model page.
+Origin: Innerscene says this model is adapted from MakeHuman CC0 assets.
+
+Specifications stated by the source: GLB, 4.3 MB, approximately 109,000 triangles, 163-bone skeleton including spine, limbs, fingers, toes and face, skin weights, embedded textures, neutral A-pose, no clothing and no hair.
+
+This is the better base-body candidate for evaluating body/face rig structure and later clothing work. The page does not claim that morph targets are included. Shape/morph customization and garment fitting still need technical verification and likely further authoring. The mesh is relatively heavy for mobile and may need optimization after inspection.
+
+SECONDARY ANIMATION / PERFORMANCE REFERENCE: Female Adult 01
+Source page: https://models.codelove.in/models/female-adult-01/
+Direct GLB URL: https://models.codelove.in/models/female-adult-01.glb
+License stated: MIT. Source page states 8,732 triangles, 80-bone biped rig, 5 textures and 10 animation clips. It is already clothed, so it is not the preferred modular wardrobe base. Retain the supplied copyright notice and MIT license with any distributed copy.
+
+IMPORTANT: Neither model binary is bundled in this prototype archive because the build environment could not retrieve external model files. The prototype attempts to load the Innerscene CC0 download endpoint; if browser cross-origin rules block it, download the GLB from the source page and use the in-app local GLB picker. Before release, inspect the downloaded file and bundle the binary with its provenance/license record.

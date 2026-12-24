@@ -125,3 +125,23 @@
 #page-porn-comics .pc-cover-art{aspect-ratio:3/4;border:1px solid rgba(218,190,135,.28);border-radius:9px;background:linear-gradient(145deg,#3b3020,#12100d);color:#e2c995;font-size:28px;display:grid;place-items:center;}
 #page-porn-comics .pc-cover-placeholder{color:#d8c49b;font-size:12px;}
 @media(max-width:420px){#page-porn-comics .pc-profile-hero{grid-template-columns:1fr;}#page-porn-comics .pc-profile-portrait{max-height:340px;}}
+
+
+/* REINA COMIEX layout correction: remove excess top gap and use available viewport. */
+#page-porn-comics{
+  margin-top:0!important;
+  padding-top:0!important;
+  min-height:calc(100vh - 72px);
+}
+#page-porn-comics .pc-head{
+  margin-top:0!important;
+  padding-top:10px!important;
+}
+#page-porn-comics .pc-tabs{margin-top:10px!important;margin-bottom:14px!important}
+#page-porn-comics > *:first-child{margin-top:0!important}
+@media(max-width:700px){
+  .main-content{padding-top:12px}
+  #page-porn-comics{padding-top:0!important}
+  #page-porn-comics .pc-head{padding:12px!important;gap:8px!important}
+  #page-porn-comics .pc-sub{display:none}
+}
