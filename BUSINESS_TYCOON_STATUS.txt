@@ -1,0 +1,40 @@
+ROYALX v1.5.0 — BUSINESS TYCOON IMPLEMENTATION STATUS
+
+This release adds the first playable Business Tycoon prototype as a separate game module inside the existing Games Arcade.
+
+Implemented in this prototype:
+- Separate Business Tycoon entry in the existing Arcade.
+- Game-only dark luxury starting screen.
+- Starting-screen-only custom background image selection (image limit: 8 MB).
+- CEO Mode and Female Career Mode entry points.
+- Company creation with fictional business types and starting capital.
+- Basic CEO dashboard, company balance, reputation, employee count and day progression.
+- Three-question candidate interview flow with a suitability score and hire/reject outcomes.
+- Female Career character setup with 21+ age confirmation, basic career dashboard and interview flow.
+- Three save slots per mode, stored in a dedicated IndexedDB database.
+- Autosave/manual save, continue, load, and game-only backup/restore including the selected start-screen background.
+- Business Tycoon styles are scoped to its own game page.
+
+Not yet implemented in this prototype; these remain in the approved roadmap:
+- Full 100-page character book editor, galleries, image attachments and PDF export.
+- Full employee records, detailed finance, contracts, competitor companies and company expansion.
+- Complete career progression, job-offer negotiation, achievements and multiple endings.
+- Expanded daily story events, difficulty tuning and full game settings.
+- Comprehensive Android device/browser runtime testing.
+
+Data protection:
+- Existing ROYALX localStorage keys and existing IndexedDB databases are not read, migrated, cleared or overwritten by this game module.
+- Business Tycoon uses its own IndexedDB database: royalx_business_tycoon_v1.
+- Existing asset files were verified byte-for-byte against the supplied v1.4.0 ZIP (27 asset files; SHA-256 identical).
+- Existing ROYALX theme and other page stylesheets were not edited. A separate stylesheet is used for Business Tycoon.
+
+Testing completed:
+- JavaScript syntax checks passed for app.js, subtitles.js and business-tycoon.js.
+- Original ZIP integrity passed.
+- All 27 existing asset files match the supplied ZIP by SHA-256.
+- Static checks passed for the new page, script, stylesheet and service-worker cache entries.
+
+Limitations:
+- Browser/device interaction testing has not been performed in this environment.
+- Offline AI is implemented as deterministic local interview dialogue, not an unrestricted generative AI model.
+- The full approved roadmap is not represented as complete in this prototype.
