@@ -43,3 +43,55 @@ body{background:var(--reina-bg)!important;color:#f4ead5!important}
 .reina-number-entry input:focus{border-color:#f4d58a;box-shadow:0 0 0 2px #d8aa4e33}
 .reina-number-entry button{border:1px solid #d8aa4e;border-radius:10px;padding:0 13px;background:linear-gradient(135deg,#f1d38b,#a86e28);color:#1b1007;font-weight:800;white-space:nowrap}
 .reina-number-entry small{display:block;color:#bba47e;font-size:10px;margin-top:6px}
+
+/* REINA 1.0.3 — unified Japanese Samurai Luxury / Golden Imperial skin */
+:root{--reina-bg:#080705;--reina-panel:#17120c;--reina-gold:#d9ad55;--reina-gold2:#f3d58e;--reina-line:#705126}
+html{scroll-behavior:auto}
+body,.app-shell{background:#080705!important;color:#f3ead8!important}
+.topbar,.sidebar,.panel,.stat-card,.feature-card,.profile-card,.modal-card,.upload-panel,.game-card,.media-item,.ranking-controls,.ranking-insights,.ranking-journal,.ranking-export,.v9-add-panel,.v9-online-card,.customization-card,.settings-card{background:linear-gradient(145deg,#1c160e,#100d08)!important;border:1px solid rgba(213,171,91,.38)!important;box-shadow:inset 0 1px rgba(255,230,170,.055),0 8px 22px rgba(0,0,0,.22)!important;backdrop-filter:none!important}
+.topbar{background:#0d0a06!important;border-bottom:1px solid #785a2a!important}
+.sidebar{background:#100c07!important}
+.nav-item{border-radius:7px!important;color:#d1c3a8!important}
+.nav-item.active,.nav-item:hover{background:linear-gradient(90deg,#c3923d,#f0d18b)!important;color:#1b1207!important;border-color:#f0d18b!important}
+.btn,.tiny-btn,.icon-btn,.file-button{backdrop-filter:none!important;box-shadow:none!important}
+.btn-gold,.nav-item.active{font-weight:700}
+.hero,.reina-hero{border-color:#8a672f!important;box-shadow:0 14px 34px #0009,inset 0 0 0 1px #e8c77a22!important}
+.section-heading h2,.page-heading h1,.page-heading h2,.profile-name,.media-title{color:#f0d18a!important}
+input,select,textarea,.field{background:#0d0a06!important;border-color:#75572b!important;color:#f4ead8!important}
+.overlay,.modal,.dialog{backdrop-filter:none!important}
+.page{animation:none!important}
+.main-content{min-width:0}
+#page-porn-comics{margin:0!important;padding:0!important;min-height:calc(100dvh - 76px)!important;background:linear-gradient(180deg,#0e0b06,#080705)!important}
+#page-porn-comics .pc-head{min-height:0!important;margin:0 0 14px!important;padding:clamp(16px,3vw,28px)!important;border:1px solid #87632d!important;border-radius:12px!important;background:linear-gradient(120deg,#251a0b,#0d0a06 70%)!important;box-shadow:inset 0 1px #f7d99522!important}
+#page-porn-comics .pc-head h1{font-family:Georgia,serif!important;letter-spacing:.13em!important;color:#f2d28b!important}
+#page-porn-comics .pc-tabs{position:static!important;top:auto!important;backdrop-filter:none!important;background:#171108!important;border:1px solid #60461f!important;border-radius:9px!important;padding:8px!important;margin:0 0 14px!important}
+#page-porn-comics .pc-tab,#page-porn-comics .pc-btn{border-radius:7px!important;background:#21180c!important;border-color:#705329!important;color:#f2dfb9!important}
+#page-porn-comics .pc-tab.active,#page-porn-comics .pc-btn.primary{background:linear-gradient(135deg,#f4d995,#b77d2e)!important;color:#1b1106!important}
+#page-porn-comics .pc-panel,#page-porn-comics .pc-card{border-radius:10px!important;background:linear-gradient(145deg,#21190e,#100d08)!important;border-color:#705329!important;backdrop-filter:none!important}
+#page-porn-comics:before{display:none!important}
+.reina-gif-library{margin-top:24px;padding:18px}
+.reina-gif-assign{max-width:360px;margin:12px 0}
+.reina-gif-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.reina-gif-card{overflow:hidden;border:1px solid #76572a;border-radius:10px;background:#100d08}
+.reina-gif-card>img{width:100%;aspect-ratio:1;object-fit:contain;background:#080705}
+.reina-gif-info{padding:10px;display:grid;gap:8px}
+.reina-gif-info b{color:#f1d28d;overflow-wrap:anywhere}
+.reina-gif-info small{color:#c9b58e}
+.reina-gif-info .field{min-width:0;width:100%}
+@media(max-width:760px){
+ .app-layout{display:block!important}
+ .sidebar{position:sticky;top:76px;z-index:19;padding:6px!important;border-right:0;border-bottom:1px solid #725326!important;overflow-x:auto}
+ #mainNav{display:flex!important;gap:5px!important;width:max-content;min-width:100%}
+ #mainNav .nav-item{white-space:nowrap;padding:9px 11px!important;font-size:12px}
+ .sidebar-note{display:none!important}
+ .main-content{padding:12px 12px 36px!important}
+ #page-porn-comics{padding:0!important;min-height:calc(100dvh - 125px)!important}
+ #page-porn-comics .pc-head{padding:12px!important}
+ #page-porn-comics .pc-sub{display:block!important;font-size:12px}
+}
+
+/* Reduce visual overhead on mobile devices */
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important} .page,.panel,.profile-card,.feature-card,.stat-card{transition:background-color .15s ease,border-color .15s ease!important} .page{scroll-margin-top:8px}
+
+/* Neutralize legacy glassmorphism across all REINA screens */
+[class*='glass'],[class*='Glass'],.glass-card,.glass-panel{background:linear-gradient(145deg,#1c160e,#100c07)!important;border:1px solid rgba(213,171,91,.38)!important;box-shadow:inset 0 1px rgba(255,230,170,.05),0 8px 20px #0005!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}

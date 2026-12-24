@@ -1,24 +1,11 @@
-(() => {
-  const picker = document.getElementById('reinaHeroPicker');
-  const button = document.getElementById('chooseReinaHero');
-  const image = document.getElementById('reinaHeroImage');
-  if (!picker || !button || !image) return;
-  const key = 'reina_custom_hero_banner_v1';
-  try {
-    const saved = localStorage.getItem(key);
-    if (saved) image.src = saved;
-  } catch (_) {}
-  button.addEventListener('click', () => picker.click());
-  picker.addEventListener('change', () => {
-    const file = picker.files && picker.files[0];
-    if (!file || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const data = String(reader.result || '');
-      image.src = data;
-      try { localStorage.setItem(key, data); }
-      catch (_) { alert('This image is too large for browser storage. Choose a smaller image.'); }
-    };
-    reader.readAsDataURL(file);
-  });
+(()=>{'use strict';
+const picker=document.getElementById('reinaHeroPicker'),button=document.getElementById('chooseReinaHero'),image=document.getElementById('reinaHeroImage');if(!picker||!button||!image)return;
+const DB='reina_reina_assets_v1',STORE='assets',KEY='hero-banner';
+function openDB(){return new Promise((resolve,reject)=>{const q=indexedDB.open(DB,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(STORE))q.result.createObjectStore(STORE)};q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)})}
+async function save(blob){const db=await openDB();await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(blob,KEY);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+async function load(){try{const db=await openDB(),blob=await new Promise((resolve,reject)=>{const q=db.transaction(STORE).objectStore(STORE).get(KEY);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error)});if(blob){if(image.dataset.objectUrl)URL.revokeObjectURL(image.dataset.objectUrl);const url=URL.createObjectURL(blob);image.src=url;image.dataset.objectUrl=url}}catch(_){}}
+function compress(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{const max=1800,scale=Math.min(1,max/Math.max(img.width,img.height)),w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale)),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{alpha:false});ctx.drawImage(img,0,0,w,h);canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Could not optimize image')),'image/jpeg',.84)};img.src=reader.result};reader.readAsDataURL(file)})}
+button.addEventListener('click',()=>picker.click());
+picker.addEventListener('change',async()=>{const file=picker.files&&picker.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Choose an image file.');return}button.disabled=true;button.textContent='Optimizing…';try{const blob=await compress(file);await save(blob);await load()}catch(e){alert('Could not save this banner. Try another image with a smaller resolution.')}finally{button.disabled=false;button.textContent='Choose Hero Banner';picker.value=''}});
+load();
 })();

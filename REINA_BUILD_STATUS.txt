@@ -28,3 +28,11 @@ Run:
 3. Open index.html.
 4. On first launch, create a four-digit combination by holding and dragging the dial; repeat it to confirm.
 5. Use Settings → Lock to enable or disable the lock.
+
+
+REINA v1.0.3 Samurai Luxury Update (2026-12-24)
+- Applied unified black, bronze and imperial-gold styling overrides across legacy screens; disabled heavy glass blur effects and page animations to reduce UI overhead.
+- Moved COMIEX into the primary navigation and removed its More-menu entry; COMIEX remains a standalone full-screen page with its own feature tabs and scoped layout refinements.
+- Added local GIF library with gallery import, IndexedDB persistence, performer-profile assignment and per-GIF reassignment/removal.
+- Reworked hero banner selection: images are resized/optimized to JPEG before saving in IndexedDB, then restored on app reopen/refresh without localStorage quota alerts.
+- Preserved original app assets and existing app data files in the ZIP. Browser/Android runtime testing is still required.

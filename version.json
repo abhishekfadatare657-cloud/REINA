@@ -1,1 +1,6 @@
-{"version":"1.0.1","build":"2026-12-24","notes":"Added direct numeric PIN entry alongside the mechanical rotating combination dial; existing dial unlock remains available."}
+{
+  "version": "1.0.3",
+  "build": "2026-12-24",
+  "notes": "Added direct numeric PIN entry alongside the mechanical rotating combination dial; existing dial unlock remains available.",
+  "name": "REINA Samurai Luxury"
+}
