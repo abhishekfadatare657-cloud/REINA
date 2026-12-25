@@ -1,6 +1,7 @@
 {
-  "version": "1.0.3",
-  "build": "2026-12-24",
+  "version": "1.0.4",
+  "build": "COMIEX-GIF-PAUSE-PLAY-PROFILE",
   "notes": "Added direct numeric PIN entry alongside the mechanical rotating combination dial; existing dial unlock remains available.",
-  "name": "REINA Samurai Luxury"
+  "name": "REINA Samurai Luxury",
+  "date": "2026-12-25"
 }
